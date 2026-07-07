@@ -1,0 +1,12 @@
+{
+  "item.to_think.jianshouqing": "见手青",
+  "item.to_think.processed_jianshouqing": "处理的见手青",
+  "item.to_think.sweet_dreams_soup": "美梦汤",
+  "item.to_think.mindfulness_cards": "冥想卡片",
+  "item.to_think.sobering_agent": "清醒剂",
+  "effect.to_think.sweet_dreams": "美梦",
+  "itemGroup.to_think.tothink_tab": "俺寻思",
+  "message.to_think.cards_initialized": "冥想卡片已绑定区域 %d",
+  "message.to_think.cards_block_selected": "已选择方块: %s",
+  "message.to_think.cards_teleported": "已传送至冥想空间"
+}
