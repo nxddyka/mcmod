@@ -26,23 +26,24 @@ public class MindfulnessCardsItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
 
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
+            ServerLevel meditationLevel = serverPlayer.getServer().getLevel(ModDimensions.MEDITATION_LEVEL_KEY);
+            if (meditationLevel == null) {
+                player.sendSystemMessage(Component.translatable("message.to_think.error_dimension_not_found"));
+                return InteractionResultHolder.fail(stack);
+            }
+
             if (!MindfulnessCardsData.isInitialized(stack)) {
                 int nextIndex = globalRegionIndex++;
                 MindfulnessCardsData.setRegionIndex(stack, nextIndex);
                 MindfulnessCardsData.setInitialized(stack, true);
-                player.sendSystemMessage(Component.translatable("message.to_think.cards_initialized", nextIndex + 1));
-            }
-
-            ServerLevel meditationLevel = serverPlayer.getServer().getLevel(ModDimensions.MEDITATION_LEVEL_KEY);
-            if (meditationLevel != null) {
                 BlockPos center = MindfulnessCardsData.getRegionCenter(stack);
-                BlockPos spawnPos = new BlockPos(center.getX(), center.getY() + 10, center.getZ());
-
-                MindfulnessCardsData.generateTerrain(stack, meditationLevel);
-
-                serverPlayer.teleportTo(meditationLevel, spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, 0.0f, 0.0f);
-                player.sendSystemMessage(Component.translatable("message.to_think.cards_teleported"));
+                player.sendSystemMessage(Component.translatable("message.to_think.cards_initialized", nextIndex + 1, center.getX(), center.getZ()));
             }
+
+            BlockPos center = MindfulnessCardsData.getRegionCenter(stack);
+            BlockPos spawnPos = center.above(10);
+            serverPlayer.teleportTo(meditationLevel, spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, 0.0f, 0.0f);
+            player.sendSystemMessage(Component.translatable("message.to_think.cards_teleported"));
         }
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());

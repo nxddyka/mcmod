@@ -65,55 +65,46 @@ public class MindfulnessCardsData {
     }
 
     public static BlockPos calculateRegionCenter(int index) {
-        int size = 1000;
-        int ring = (int) Math.ceil(Math.sqrt(index + 1)) - 1;
-        int ringStart = ring * ring;
-        int ringOffset = index - ringStart;
+        int regionSize = 1000;
+
+        if (index == 0) {
+            return new BlockPos(0, 64, 0);
+        }
+
+        int ring = (int) Math.ceil((Math.sqrt(index) - 1) / 2);
+        int ringStartIndex = (int) Math.pow((ring * 2 - 1), 2);
+        int positionInRing = index - ringStartIndex;
         int sideLength = ring * 2;
 
-        int x, z;
-        if (sideLength == 0) {
-            x = 0;
-            z = 0;
-        } else {
-            int side = ringOffset / sideLength;
-            int posInSide = ringOffset % sideLength;
+        int x = 0, z = 0;
 
-            switch (side) {
-                case 0:
-                    x = ring * size;
-                    z = -ring * size + posInSide * size;
-                    break;
-                case 1:
-                    x = ring * size - posInSide * size;
-                    z = ring * size;
-                    break;
-                case 2:
-                    x = -ring * size;
-                    z = ring * size - posInSide * size;
-                    break;
-                case 3:
-                default:
-                    x = -ring * size + posInSide * size;
-                    z = -ring * size;
-                    break;
-            }
+        if (positionInRing < sideLength) {
+            x = ring * regionSize;
+            z = -ring * regionSize + (positionInRing * regionSize);
+        } else if (positionInRing < sideLength * 2) {
+            x = ring * regionSize - ((positionInRing - sideLength) * regionSize);
+            z = ring * regionSize;
+        } else if (positionInRing < sideLength * 3) {
+            x = -ring * regionSize;
+            z = ring * regionSize - ((positionInRing - sideLength * 2) * regionSize);
+        } else {
+            x = -ring * regionSize + ((positionInRing - sideLength * 3) * regionSize);
+            z = -ring * regionSize;
         }
 
         return new BlockPos(x, 64, z);
     }
 
-    public static void generateTerrain(ItemStack stack, net.minecraft.world.level.Level level) {
+    public static void generateTerrain(ItemStack stack, net.minecraft.world.level.Level level, BlockPos center) {
         Block block = getSelectedBlock(stack);
-        BlockPos center = getRegionCenter(stack);
         int size = 500;
         int height = 10;
 
-        for (int x = -size; x <= size; x++) {
-            for (int z = -size; z <= size; z++) {
-                for (int y = 0; y < height; y++) {
-                    BlockPos pos = center.offset(x, y, z);
-                    level.setBlockAndUpdate(pos, block.defaultBlockState());
+        for (int dx = -size; dx <= size; dx++) {
+            for (int dz = -size; dz <= size; dz++) {
+                for (int dy = 0; dy < height; dy++) {
+                    BlockPos pos = center.offset(dx, dy, dz);
+                    level.setBlock(pos, block.defaultBlockState(), 18);
                 }
             }
         }

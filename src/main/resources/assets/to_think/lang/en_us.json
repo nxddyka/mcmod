@@ -6,7 +6,8 @@
   "item.to_think.sobering_agent": "Sobering Agent",
   "effect.to_think.sweet_dreams": "Sweet Dreams",
   "itemGroup.to_think.tothink_tab": "ToThink",
-  "message.to_think.cards_initialized": "Mindfulness Cards bound to region %d",
+  "message.to_think.cards_initialized": "Mindfulness Cards bound to region %d, coords: (%d, %d)",
   "message.to_think.cards_block_selected": "Block selected: %s",
-  "message.to_think.cards_teleported": "Teleported to meditation space"
+  "message.to_think.cards_teleported": "Teleported to meditation space",
+  "message.to_think.error_dimension_not_found": "Error: Meditation dimension not found"
 }
